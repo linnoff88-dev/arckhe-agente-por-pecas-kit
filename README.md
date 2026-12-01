@@ -1,6 +1,6 @@
 # agente-por-pecas-kit
 
-[![Agente por peças](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit/guia/)
+[![Agente por peças](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit/guia/index.html)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
