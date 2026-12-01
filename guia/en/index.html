@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>agente-por-pecas-kit — your agent only says done after checking</title>
 <meta name="description" content="Kit for the free course Agent by pieces: an AI agent in plain Python, one piece per file (channel, box, brain, recipes, tools, memory, rules and checker), with the Codex from your subscription as the brain. It answers through the terminal, a chat page, Telegram and a folder.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/agente-por-pecas-kit/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/agente-por-pecas-kit/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/agente-por-pecas-kit/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -105,7 +106,7 @@
   .techzone{background:var(--bg2)}
   .nota{font-size:.88rem;color:var(--mut);margin-top:14px;max-width:80ch}
   .mini{font-size:.82rem;color:var(--mut);margin:.4em 0 0}
-  .shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e9e9ee}
+  .shot{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:0 0 14px;background:#e8e6e0}
   .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
   .numero{text-align:center} .numero b{display:block;font-family:Sora;font-size:2.1rem;color:var(--amb);line-height:1.15} .numero span{display:block;font-size:.9rem;color:var(--mut);margin-top:6px}
   .arraste{display:none;font-size:.8rem;color:var(--mut);margin:18px 0 -14px}
@@ -133,9 +134,9 @@
   <a class="brand" href="#top"><span class="emoji">🧩</span> agente-por-pecas-kit</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="arckhe" href="https://linnoff88-dev.github.io" target="_blank" rel="noopener">ARCKHé AI.CLUB</a>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit" target="_blank" rel="noopener">ARCKHÉ AI.CLUB</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://arckhe.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#pecas">The pieces</a>
@@ -144,7 +145,7 @@
     <a class="sec" href="#tecnico">Kit (technical)</a>
     <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/agente-por-pecas-kit" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-agente-por-pecas-kit" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -157,18 +158,18 @@
       <p class="lead">In a chat, the AI answers "done" and you have no idea whether it checked anything; when it gets something wrong, you find out later. <strong>Agent by pieces</strong> is an agent you build and understand: it takes your request through Telegram, a chat page or a folder, does the task, checks it and, if it doesn't work out in 3 tries, cancels and tells you.</p>
       <div class="cta">
         <a class="btn" href="#pecas">Understand the pieces</a>
-        <a class="btn ghost" href="https://linnoff88-dev.github.io/agente-por-pecas-v73/" target="_blank" rel="noopener">Take the free course (in Portuguese)</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/agente-por-pecas-kit" target="_blank" rel="noopener">See it on GitHub</a>
+        <a class="btn ghost" href="https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit/agente-por-pecas-v73/" target="_blank" rel="noopener">Take the free course (in Portuguese)</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-agente-por-pecas-kit" target="_blank" rel="noopener">See it on GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-en.jpg" alt="Agent by pieces banner: your agent answers on Telegram and only says done after checking"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="Agent by pieces banner: your agent answers on Telegram and only says done after checking"></figure>
   </div>
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
   <span class="chip">In short</span>
   <p>This is the kit for the free course <strong>Agent by pieces</strong>: a small AI agent in plain Python, where each piece is a file you open and read. It is for people who already use ChatGPT or Claude and want to see from the inside how an agent takes a request, does the task and checks the result. The brain is the Codex from your ChatGPT subscription, with no API key (or a model on your own computer, if you prefer). To use it, you need a terminal, Python 3 and Codex installed; the course teaches the rest, one lesson at a time.</p>
-  <figure style="margin:26px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-en.jpg" alt="Six cards: the map of the pieces, chat on a page, Telegram, the folder robot, a recipe with no AI and a checker that cancels" style="display:block;width:100%"></figure>
+  <figure style="margin:26px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Six cards: the map of the pieces, chat on a page, Telegram, the folder robot, a recipe with no AI and a checker that cancels" style="display:block;width:100%"></figure>
   <p class="nota">Both banners are illustrations made with AI. The terminal outputs further down are real, captured by running the kit on Nov 14, 2026.</p>
 </div></section>
 
@@ -230,7 +231,7 @@ barrado: fora da pasta de trabalho</pre></div>
   <div class="phase"><div class="tag">Lesson 6</div><div class="d"><strong>Recipes and tools</strong><span>The exact request goes to the recipe; the open one goes to the brain, which asks for tools.</span></div></div>
   <div class="phase"><div class="tag">Lesson 7</div><div class="d"><strong>Memory and rules</strong><span>What it remembers about you and the locks that hold even if the model is fooled.</span></div></div>
   <div class="phase"><div class="tag">Lesson 8</div><div class="d"><strong>Checker and loop</strong><span>Pass, try again or cancel, and why a concrete example is worth more than a judge.</span></div></div>
-  <p style="margin-top:18px"><a class="btn" href="https://linnoff88-dev.github.io/agente-por-pecas-v73/" target="_blank" rel="noopener">Open the course (in Portuguese)</a></p>
+  <p style="margin-top:18px"><a class="btn" href="https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit/agente-por-pecas-v73/" target="_blank" rel="noopener">Open the course (in Portuguese)</a></p>
 </div></section>
 
 <section id="palavras"><div class="wrap">
@@ -283,7 +284,7 @@ barrado: fora da pasta de trabalho</pre></div>
   <span class="chip">User guide · step by step</span>
   <h2>From the clone to the checker</h2>
   <p class="sub">The commands are the ones in the repository. The course explains each step with a flow, practice and a test.</p>
-  <div class="step"><div class="b">1</div><div><h3>Download the kit</h3><p>Clone it only once; the other times, just run <code>cd ~/agente-por-pecas-kit</code>. Each <code>git checkout aulaN</code> shows a warning ("detached HEAD"): that's normal, you can ignore it.</p><pre><span class="k">cd</span> ~ &amp;&amp; <span class="k">git</span> clone https://github.com/linnoff88-dev/agente-por-pecas-kit &amp;&amp; <span class="k">cd</span> agente-por-pecas-kit</pre></div></div>
+  <div class="step"><div class="b">1</div><div><h3>Download the kit</h3><p>Clone it only once; the other times, just run <code>cd ~/agente-por-pecas-kit</code>. Each <code>git checkout aulaN</code> shows a warning ("detached HEAD"): that's normal, you can ignore it.</p><pre><span class="k">cd</span> ~ &amp;&amp; <span class="k">git</span> clone https://github.com/linnoff88-dev/arckhe-agente-por-pecas-kit &amp;&amp; <span class="k">cd</span> agente-por-pecas-kit</pre></div></div>
   <div class="step"><div class="b">2</div><div><h3>The first request (lesson 2)</h3><p>The box calls Codex (default model <code>gpt-6-luna</code>). It takes about 10 seconds. It worked when you see the line <code>[cérebro gpt-6-luna] respondeu</code> ("brain responded") and an answer. If you see the message saying Codex did not respond, check the login with <code>codex login status</code>. To try another model, put <code>MODELO=name</code> before the command.</p><pre><span class="k">git</span> checkout aula2
 <span class="k">python3</span> canal_terminal.py <span class="s">"In one sentence: what is an AI agent?"</span></pre></div></div>
   <div class="step"><div class="b">3</div><div><h3>Chat on a page (lesson 3)</h3><p>The terminal shows <code>chat no ar: http://127.0.0.1:</code> ("chat is live") and a number; open that address in your browser. The terminal stays busy with the chat; Ctrl+C (the Ctrl and C keys together) shuts it down.</p><pre><span class="k">git</span> checkout aula3
@@ -325,9 +326,9 @@ barrado: fora da pasta de trabalho</pre></div>
   <div class="wrap">
     <div class="pill">Plain Python</div><div class="pill">Codex (subscription)</div><div class="pill">Telegram · web chat · folder</div>
     <p style="margin-top:18px">agente-por-pecas-kit · kit for the course Agent by pieces ·
-      <a href="https://github.com/linnoff88-dev/agente-por-pecas-kit">linnoff88-dev/agente-por-pecas-kit</a> ·
-      <a href="https://linnoff88-dev.github.io/agente-por-pecas-v73/">course (in Portuguese)</a> ·
-      <a href="https://linnoff88-dev.github.io">ARCKHé AI.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/arckhe-agente-por-pecas-kit">linnoff88-dev/agente-por-pecas-kit</a> ·
+      <a href="https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit/agente-por-pecas-v73/">course (in Portuguese)</a> ·
+      <a href="https://linnoff88-dev.github.io/arckhe-agente-por-pecas-kit">ARCKHÉ AI.CLUB</a></p>
   </div>
 </footer>
 
